@@ -4,10 +4,19 @@ from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
 
 class UserRegister(BaseModel):
-    organization_id: UUID
+    organization_name: str = Field(
+        min_length=1,
+        max_length=150,
+    )
     email: EmailStr
-    password: str = Field(min_length=8, max_length=128)
-    full_name: str = Field(min_length=1, max_length=255)
+    password: str = Field(
+        min_length=8,
+        max_length=128,
+    )
+    full_name: str = Field(
+        min_length=1,
+        max_length=150,
+    )
 
 
 class UserResponse(BaseModel):
@@ -23,7 +32,10 @@ class UserResponse(BaseModel):
 
 class LoginRequest(BaseModel):
     email: EmailStr
-    password: str = Field(min_length=1, max_length=128)
+    password: str = Field(
+        min_length=1,
+        max_length=128,
+    )
 
 
 class TokenResponse(BaseModel):

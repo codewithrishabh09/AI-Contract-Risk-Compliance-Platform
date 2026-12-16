@@ -19,7 +19,6 @@ from app.schemas.auth import (
 from app.services.auth_service import (
     AuthService,
     InvalidCredentialsError,
-    OrganizationNotFoundError,
     UserAlreadyExistsError,
 )
 
@@ -56,19 +55,13 @@ def register(
     try:
         user = AuthService.register_user(
             session,
-            organization_id=payload.organization_id,
+            organization_name=payload.organization_name,
             email=payload.email,
             password=payload.password,
             full_name=payload.full_name,
         )
 
         return UserResponse.model_validate(user)
-
-    except OrganizationNotFoundError as exc:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail=str(exc),
-        ) from exc
 
     except UserAlreadyExistsError as exc:
         raise HTTPException(

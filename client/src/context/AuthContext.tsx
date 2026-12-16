@@ -29,7 +29,7 @@ interface AuthResponse {
 interface RegisterPayload {
   full_name: string;
   email: string;
-  organization_id: string;
+  organization_name: string;
   password: string;
 }
 
@@ -183,38 +183,18 @@ export function AuthProvider({
       payload: RegisterPayload,
     ): Promise<User | null> => {
       const response =
-        await apiRequest<
-          AuthResponse | User
-        >("/auth/register", {
-          method: "POST",
-          body: JSON.stringify(
-            payload,
-          ),
-          skipAuth: true,
-        });
-
-      if (
-        typeof response === "object" &&
-        response !== null &&
-        "access_token" in response
-      ) {
-        const authResponse =
-          response as AuthResponse;
-
-        const currentUser =
-          await authenticateWithToken(
-            authResponse,
-          );
-
-        setToken(
-          authResponse.access_token,
+        await apiRequest<User>(
+          "/auth/register",
+          {
+            method: "POST",
+            body: JSON.stringify(
+              payload,
+            ),
+            skipAuth: true,
+          },
         );
-        setUser(currentUser);
 
-        return currentUser;
-      }
-
-      return null;
+      return response;
     },
     [],
   );
